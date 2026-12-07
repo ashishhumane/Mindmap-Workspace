@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
+import type { Account } from "../../../services/api";
 import {
   LayoutDashboard,
   Brain,
@@ -9,8 +10,6 @@ import {
   Bell,
   Plus,
   Upload,
-  Eye,
-  Pencil,
   MoreHorizontal,
   Clock3,
   CheckCircle2,
@@ -108,6 +107,7 @@ const materials = [
 ];
 
 export default function TeacherDashboardPage() {
+  const { account } = useOutletContext<{ account: Account }>();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -229,11 +229,11 @@ export default function TeacherDashboardPage() {
 
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700">
-                T
+                {account.name.charAt(0).toUpperCase()}
               </div>
 
               <div className="hidden sm:block">
-                <p className="text-sm font-semibold">Teacher</p>
+                <p className="text-sm font-semibold">{account.name}</p>
                 <p className="text-xs text-slate-400">Educator</p>
               </div>
             </div>
@@ -250,7 +250,7 @@ export default function TeacherDashboardPage() {
               </p>
 
               <h1 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-                Welcome back, Teacher!
+                Welcome back, {account.name}!
               </h1>
 
               <p className="mt-2 text-sm text-slate-500 md:text-base">

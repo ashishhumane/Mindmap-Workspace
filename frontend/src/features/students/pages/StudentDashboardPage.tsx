@@ -17,7 +17,8 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
+import type { Account } from "../../../services/api";
 
 const sidebarItems = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/student/dashboard" },
@@ -70,6 +71,7 @@ const recentMaps = [
 ];
 
 export default function StudentDashboardPage() {
+  const { account } = useOutletContext<{ account: Account }>();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -182,11 +184,11 @@ export default function StudentDashboardPage() {
 
             <div className="flex items-center gap-2">
               <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700">
-                S
+                {account.name.charAt(0).toUpperCase()}
               </div>
               <div className="hidden sm:block">
-                <p className="text-sm font-semibold">Student</p>
-                <p className="text-xs text-slate-400">Class 10</p>
+                <p className="text-sm font-semibold">{account.name}</p>
+                <p className="text-xs text-slate-400">{account.grade ? `Class ${account.grade}` : "Grade pending"}</p>
               </div>
             </div>
           </div>
@@ -201,7 +203,7 @@ export default function StudentDashboardPage() {
                 YOUR LEARNING SPACE
               </p>
               <h1 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-                Welcome back, Student!
+                Welcome back, {account.name}!
               </h1>
               <p className="mt-2 text-sm text-slate-500 md:text-base">
                 Ready to explore something new today?
@@ -211,7 +213,7 @@ export default function StudentDashboardPage() {
             <div className="flex items-center gap-2 self-start rounded-xl border border-blue-100 bg-white px-4 py-3">
               <GraduationCap size={19} className="text-blue-600" />
               <span className="text-sm font-semibold text-slate-700">
-                CBSE Class 10
+                {account.grade ? `CBSE Class ${account.grade}` : "Grade pending"}
               </span>
             </div>
           </section>

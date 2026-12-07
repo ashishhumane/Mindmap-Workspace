@@ -1,5 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
+import PortalSession from "../features/authentication/components/PortalSession";
+import ProfilePage from "../features/authentication/pages/ProfilePage";
+
 // Landing
 import LandingPage from "../features/landing/pages/LandingPage";
 import PortalSelection from "../features/authentication/pages/PortalSelectionPage";
@@ -29,9 +32,14 @@ export default function AppRoutes() {
         <Route path="/teacher/login" element={<TeacherLogin />} />
         <Route path="/teacher/register" element={<TeacherRegister />} />
         
-        <Route path="/student/dashboard" element={<StudentDashboardPage />} />;
-
-        <Route path="/teacher/dashboard" element={<TeacherDashboardPage />} />
+        <Route element={<PortalSession key="student" role="student" />}>
+          <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+          <Route path="/student/profile" element={<ProfilePage />} />
+        </Route>
+        <Route element={<PortalSession key="teacher" role="teacher" />}>
+          <Route path="/teacher/dashboard" element={<TeacherDashboardPage />} />
+          <Route path="/teacher/profile" element={<ProfilePage />} />
+        </Route>
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

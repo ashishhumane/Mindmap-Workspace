@@ -1,34 +1,48 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { User, Mail, School } from "lucide-react";
+import api, { apiError } from "../../../services/api";
 import AuthLayout from "../components/AuthLayout";
 import PasswordInput from "../components/PasswordInput";
 
 export default function StudentRegister() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    const formData = new FormData(e.currentTarget);
-
-    const password = formData.get("password");
-    const confirmPassword = formData.get("confirmPassword");
-
-    if (password !== confirmPassword) {
-      alert("Passwords do not match.");
+    setError("");
+    const fields = new FormData(e.currentTarget);
+    const name = String(fields.get("fullName") ?? "").trim();
+    const password = String(fields.get("password") ?? "");
+    if (!name) {
+      setError("Enter your full name.");
+      return;
+    }
+    if (password.length < 12 || password.length > 128) {
+      setError("Use a password with 12 to 128 characters.");
+      return;
+    }
+    if (password !== fields.get("confirmPassword")) {
+      setError("Passwords do not match.");
       return;
     }
 
-    const studentData = {
-      fullName: formData.get("fullName"),
-      email: formData.get("email"),
-      password,
-      class: formData.get("class"),
-      role: "STUDENT",
-    };
-
-    console.log(studentData);
-
-    // Connect your registration API here.
+    setPending(true);
+    try {
+      await api.post("/students/register", {
+        name,
+        email: String(fields.get("email") ?? "").trim(),
+        password,
+        grade: Number(fields.get("class")),
+      });
+      navigate("/student/login", { replace: true });
+    } catch (err) {
+      setError(apiError(err, "Unable to create the account. Check your details and try again."));
+    } finally {
+      setPending(false);
+    }
   };
 
   const [formData, setFormData] = useState({
@@ -72,6 +86,7 @@ export default function StudentRegister() {
             <input
               type="text"
               name="fullName"
+              maxLength={100}
               placeholder="Enter your full name"
               autoComplete="name"
               required
@@ -184,11 +199,14 @@ export default function StudentRegister() {
         </label>
 
         {/* Submit */}
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+
         <button
           type="submit"
+          disabled={pending}
           className="flex h-12 w-full items-center justify-center rounded-xl bg-blue-600 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
         >
-          Create Student Account
+          {pending ? "Creating account…" : "Create Student Account"}
         </button>
 
         {/* Login */}

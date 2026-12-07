@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Mail, ArrowRight } from "lucide-react";
+import api, { apiError, type Account, type Role } from "../../../services/api";
 import PasswordInput from "./PasswordInput";
 
-export default function LoginForm() {
+export default function LoginForm({ role = "student" }: { role?: Role }) {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -11,6 +12,7 @@ export default function LoginForm() {
     password: "",
   });
 
+  const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -20,7 +22,7 @@ export default function LoginForm() {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError("");
 
@@ -29,9 +31,15 @@ export default function LoginForm() {
       return;
     }
 
-    // TODO: Connect your student login API here.
-    // After successful authentication:
-    navigate("/student/dashboard");
+    setPending(true);
+    try {
+      const { data } = await api.post<Account>("/auth/login", formData);
+      navigate(`/${data.role}/dashboard`, { replace: true });
+    } catch (err) {
+      setError(apiError(err, "Unable to sign in. Please try again."));
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
@@ -61,12 +69,6 @@ export default function LoginForm() {
             Password
           </label>
 
-          <Link
-            to="/student/forgot-password"
-            className="text-sm font-medium text-blue-600 hover:text-blue-700"
-          >
-            Forgot password?
-          </Link>
         </div>
 
         <PasswordInput
@@ -77,20 +79,21 @@ export default function LoginForm() {
         />
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
 
       <button
         type="submit"
+        disabled={pending}
         className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
       >
-        Sign In
+        {pending ? "Signing in…" : "Sign In"}
         <ArrowRight size={18} />
       </button>
 
       <p className="text-center text-sm text-slate-600">
         Don't have an account?{" "}
         <Link
-          to="/student/register"
+          to={`/${role}/register`}
           className="font-semibold text-blue-600 hover:underline"
         >
           Create account

@@ -1,34 +1,65 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Mail, User, Building2, GraduationCap } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Mail, User } from "lucide-react";
+import api, { apiError } from "../../../services/api";
 import AuthLayout from "../components/AuthLayout";
 import PasswordInput from "../components/PasswordInput";
 
 export default function TeacherRegisterPage() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
 
-    // Connect teacher registration API here
-    console.log("Teacher registration submitted");
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    const fields = new FormData(e.currentTarget);
+    const name = String(fields.get("fullName") ?? "").trim();
+    const password = String(fields.get("password") ?? "");
+    if (!name) {
+      setError("Enter your full name.");
+      return;
+    }
+    if (password.length < 12 || password.length > 128) {
+      setError("Use a password with 12 to 128 characters.");
+      return;
+    }
+    if (password !== fields.get("confirmPassword")) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    setPending(true);
+    try {
+      await api.post("/teachers/register", {
+        name,
+        email: String(fields.get("email") ?? "").trim(),
+        password,
+        teacher_code: String(fields.get("teacher_code") ?? ""),
+      });
+      navigate("/teacher/login", { replace: true });
+    } catch (err) {
+      setError(apiError(err, "Unable to create the account. Check your details and try again."));
+    } finally {
+      setPending(false);
+    }
   };
 
-const [formData, setFormData] = useState({
-  fullName: "",
-  email: "",
-  designation: "",
-  schoolName: "",
-  password: "",
-  confirmPassword: "",
-});
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
 
-const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-  const { name, value } = e.target;
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
 
-  setFormData((prev) => ({
-    ...prev,
-    [name]: value,
-  }));
-};
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   return (
     <AuthLayout
@@ -50,6 +81,7 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             <input
               type="text"
               name="fullName"
+              maxLength={100}
               placeholder="Enter your full name"
               required
               autoComplete="name"
@@ -80,51 +112,17 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         </div>
 
         <div>
-          <label className="mb-2 block text-sm font-semibold text-slate-700">
-            School / Institution Name
-            <span className="ml-1 font-normal text-slate-400">(Optional)</span>
+          <label htmlFor="teacher-code" className="mb-2 block text-sm font-semibold text-slate-700">
+            Teacher Registration Code
           </label>
-
-          <div className="relative">
-            <Building2
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-            <input
-              type="text"
-              name="institution"
-              placeholder="Enter school or institution name"
-              className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label className="mb-2 block text-sm font-semibold text-slate-700">
-            Teacher Designation
-          </label>
-
-          <div className="relative">
-            <GraduationCap
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-            <select
-              name="designation"
-              required
-              defaultValue=""
-              className="h-12 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-600 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
-            >
-              <option value="" disabled>
-                Select your designation
-              </option>
-              <option value="subject-teacher">Subject Teacher</option>
-              <option value="senior-teacher">Senior Teacher</option>
-              <option value="hod">Head of Department</option>
-              <option value="principal">Principal</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
+          <input
+            id="teacher-code"
+            name="teacher_code"
+            type="password"
+            maxLength={256}
+            required
+            className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm outline-none focus:border-blue-500"
+          />
         </div>
 
         <div>
@@ -172,11 +170,14 @@ const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
           </label>
         </div>
 
+        {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+
         <button
           type="submit"
+          disabled={pending}
           className="h-12 w-full rounded-xl bg-blue-600 font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-700"
         >
-          Create Teacher Account
+          {pending ? "Creating account…" : "Create Teacher Account"}
         </button>
       </form>
 

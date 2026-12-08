@@ -1,0 +1,3 @@
+ollama
+httpx
+python-multipart

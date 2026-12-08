@@ -1,4 +1,6 @@
-from sqlalchemy import create_engine
+from sqlite3 import Connection
+
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from app.core.config import settings
 
@@ -13,6 +15,15 @@ SessionLocal = sessionmaker(
     autoflush=False,
     autocommit=False
 )
+
+
+@event.listens_for(engine, "connect")
+def enable_foreign_keys(connection: Connection, _record: object) -> None:
+    cursor = connection.cursor()
+    try:
+        cursor.execute("PRAGMA foreign_keys = ON")
+    finally:
+        cursor.close()
 
 
 class Base(DeclarativeBase):

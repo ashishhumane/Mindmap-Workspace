@@ -16,6 +16,8 @@ import TeacherRegister from "../features/authentication/pages/TeacherRegisterPag
 // Dashboards
 import StudentDashboardPage from "../features/student/pages/StudentDashboardPage";
 import TeacherDashboardPage from "../features/teacher/pages/TeacherDashboardPage";
+import MindMapsPage from "../features/student/pages/MindMapsPage";
+import ViewMindMapPage from "../features/student/pages/ViewMindMapPage";
 
 // Add these imports when you create these pages:
 // import StudentMindMapsPage from "../features/student/pages/StudentMindMapsPage";
@@ -38,16 +40,17 @@ export default function AppRoutes() {
         {/* Teacher Authentication */}
         <Route path="/teacher/login" element={<TeacherLogin />} />
         <Route path="/teacher/register" element={<TeacherRegister />} />
-        <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+
+   
+
         {/* Protected Student Routes */}
         <Route element={<PortalSession key="student" role="student" />}>
-          {/* <Route path="/student/dashboard" element={<StudentDashboardPage />} /> */}
-
+          <Route path="/student/dashboard" element={<StudentDashboardPage />} />
           <Route path="/student/profile" element={<ProfilePage />} />
 
           {/* Add these when their pages are ready */}
-          {/* <Route path="/student/mind-maps" element={<StudentMindMapsPage />} /> */}
-          {/* <Route path="/student/mind-maps/:id" element={<StudentMindMapDetailsPage />} /> */}
+          <Route path="/student/mind-maps" element={<MindMapsPage />} />
+          <Route path="/student/mind-maps/:id" element={<ViewMindMapPage />} />
           {/* <Route path="/student/bookmarks" element={<StudentBookmarksPage />} /> */}
           {/* <Route path="/student/materials" element={<StudentMaterialsPage />} /> */}
         </Route>

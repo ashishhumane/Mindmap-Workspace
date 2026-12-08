@@ -16,6 +16,8 @@ import StudentLibraryPage from "../features/student/pages/StudentLibraryPage";
 import StudentMindmapPage from "../features/student/pages/StudentMindmapPage";
 import StudentDashboardPage from "../features/student/pages/StudentDashboardPage";
 import TeacherDashboardPage from "../features/teacher/pages/TeacherDashboardPage";
+import MindMapsPage from "../features/student/pages/MindMapsPage";
+import ViewMindMapPage from "../features/student/pages/ViewMindMapPage";
 
 
 
@@ -33,15 +35,19 @@ export default function AppRoutes() {
         {/* Teacher Authentication */}
         <Route path="/teacher/login" element={<TeacherLogin />} />
         <Route path="/teacher/register" element={<TeacherRegister />} />
-        
+
+   
+
+        {/* Protected Student Routes */}
         <Route element={<PortalSession key="student" role="student" />}>
           <Route path="/student/dashboard" element={<StudentDashboardPage />} />
           <Route path="/student/profile" element={<ProfilePage />} />
-          <Route path="/student/materials" element={<StudentLibraryPage key="materials" view="materials" />} />
-          <Route path="/student/mind-maps" element={<StudentLibraryPage key="mindmaps" view="mindmaps" />} />
-          <Route path="/student/mind-maps/:documentId" element={<StudentMindmapPage />} />
-          <Route path="/student/bookmarks" element={<StudentLibraryPage key="bookmarks" view="bookmarks" />} />
-          <Route path="/student/search" element={<StudentLibraryPage key="search" view="search" />} />
+
+          {/* Add these when their pages are ready */}
+          <Route path="/student/mind-maps" element={<MindMapsPage />} />
+          <Route path="/student/mind-maps/:id" element={<ViewMindMapPage />} />
+          {/* <Route path="/student/bookmarks" element={<StudentBookmarksPage />} /> */}
+          {/* <Route path="/student/materials" element={<StudentMaterialsPage />} /> */}
         </Route>
         <Route element={<PortalSession key="teacher" role="teacher" />}>
           <Route path="/teacher/dashboard" element={<TeacherDashboardPage />} />

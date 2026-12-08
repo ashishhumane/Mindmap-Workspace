@@ -12,34 +12,52 @@ import StudentLogin from "../features/authentication/pages/StudentLoginPage";
 import StudentRegister from "../features/authentication/pages/StudentRegisterPage";
 import TeacherLogin from "../features/authentication/pages/TeacherLoginPage";
 import TeacherRegister from "../features/authentication/pages/TeacherRegisterPage";
-import StudentDashboardPage from "../features/students/pages/StudentDashboardPage";
+
+// Dashboards
+import StudentDashboardPage from "../features/student/pages/StudentDashboardPage";
 import TeacherDashboardPage from "../features/teacher/pages/TeacherDashboardPage";
 
-
+// Add these imports when you create these pages:
+// import StudentMindMapsPage from "../features/student/pages/StudentMindMapsPage";
+// import StudentMindMapDetailsPage from "../features/student/pages/StudentMindMapDetailsPage";
+// import StudentBookmarksPage from "../features/student/pages/StudentBookmarksPage";
+// import StudentMaterialsPage from "../features/student/pages/StudentMaterialsPage";
 
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Landing Page */}
+        {/* Public Routes */}
         <Route path="/" element={<LandingPage />} />
-        {/* Portal Selection */}
         <Route path="/portal-selection" element={<PortalSelection />} />
+
         {/* Student Authentication */}
         <Route path="/student/login" element={<StudentLogin />} />
         <Route path="/student/register" element={<StudentRegister />} />
+
         {/* Teacher Authentication */}
         <Route path="/teacher/login" element={<TeacherLogin />} />
         <Route path="/teacher/register" element={<TeacherRegister />} />
-        
+        <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+        {/* Protected Student Routes */}
         <Route element={<PortalSession key="student" role="student" />}>
-          <Route path="/student/dashboard" element={<StudentDashboardPage />} />
+          {/* <Route path="/student/dashboard" element={<StudentDashboardPage />} /> */}
+
           <Route path="/student/profile" element={<ProfilePage />} />
+
+          {/* Add these when their pages are ready */}
+          {/* <Route path="/student/mind-maps" element={<StudentMindMapsPage />} /> */}
+          {/* <Route path="/student/mind-maps/:id" element={<StudentMindMapDetailsPage />} /> */}
+          {/* <Route path="/student/bookmarks" element={<StudentBookmarksPage />} /> */}
+          {/* <Route path="/student/materials" element={<StudentMaterialsPage />} /> */}
         </Route>
+
+        {/* Protected Teacher Routes */}
         <Route element={<PortalSession key="teacher" role="teacher" />}>
           <Route path="/teacher/dashboard" element={<TeacherDashboardPage />} />
           <Route path="/teacher/profile" element={<ProfilePage />} />
         </Route>
+
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

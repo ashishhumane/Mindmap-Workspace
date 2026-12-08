@@ -1,3 +1,4 @@
+import SignOutButton from "../components/SignOutButton";
 import { useState } from "react";
 import { Link, useNavigate, useOutletContext } from "react-router-dom";
 import axios from "axios";
@@ -57,6 +58,7 @@ export default function ProfilePage() {
           {pending ? "Saving…" : "Save name"}
         </button>
       </form>
+      <SignOutButton />
     </main>
   );
 }

@@ -1,12 +1,12 @@
+import SignOutButton from "../../authentication/components/SignOutButton";
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import {
   Brain,
   LayoutDashboard,
   Network,
   Bookmark,
   UserRound,
-  LogOut,
   Menu,
   X,
 } from "lucide-react";
@@ -20,13 +20,6 @@ const navigation = [
 
 export default function StudentSidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    // Replace with your authentication logout service.
-    navigate("/student/login");
-  };
-
   return (
     <>
       {/* Mobile menu button */}
@@ -91,14 +84,7 @@ export default function StudentSidebar() {
           ))}
         </nav>
 
-        {/* Logout */}
-        <button
-          onClick={handleLogout}
-          className="flex items-center justify-center gap-3 rounded-full border border-slate-200 bg-white px-5 py-3.5 font-semibold text-slate-800 transition hover:bg-red-50 hover:text-red-600"
-        >
-          <LogOut size={21} />
-          Logout
-        </button>
+        <div className="mt-4"><SignOutButton /></div>
       </aside>
     </>
   );

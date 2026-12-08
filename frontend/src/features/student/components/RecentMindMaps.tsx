@@ -1,7 +1,8 @@
 import { Clock, Network, ArrowRight } from "lucide-react";
-import { recentMindMaps } from "../data/dashboardData";
+import { Link } from "react-router-dom";
+import { mindmapLink, type MindmapCard } from "../data/studentApi";
 
-export default function RecentMindMaps() {
+export default function RecentMindMaps({ maps }: { maps: MindmapCard[] }) {
   return (
     <section className="rounded-[22px] border border-slate-100 bg-white p-5 shadow-sm md:p-6">
       <div className="mb-5 flex items-center justify-between gap-2">
@@ -12,19 +13,15 @@ export default function RecentMindMaps() {
           </h2>
         </div>
 
-        <button className="flex shrink-0 items-center gap-1 text-sm font-bold text-blue-700 hover:gap-2">
+        <Link to="/student/mind-maps" className="flex shrink-0 items-center gap-1 text-sm font-bold text-blue-700 hover:gap-2">
           View All <ArrowRight size={16} />
-        </button>
+        </Link>
       </div>
 
       <div className="space-y-2">
-        {recentMindMaps.map((map) => (
-          <button
-            key={map.id}
-            onClick={() => {
-              // Replace with the actual mind map detail route.
-              window.location.href = `/student/mind-maps/${map.id}`;
-            }}
+        {maps.length === 0 && <p className="text-slate-600">No shared mind maps yet.</p>}
+        {maps.map((map) => (
+          <Link key={map.mindmap_id} to={mindmapLink(map.id)}
             className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 p-3 text-left transition hover:border-blue-200 hover:bg-blue-50/40"
           >
             <div className="flex min-w-0 items-center gap-4">
@@ -37,7 +34,7 @@ export default function RecentMindMaps() {
                   {map.title}
                 </h3>
                 <p className="mt-1 text-sm text-slate-600">
-                  {map.subject} · {map.className}
+                  {map.subject} · Class {map.class_level}
                 </p>
               </div>
             </div>
@@ -45,7 +42,7 @@ export default function RecentMindMaps() {
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
               <ArrowRight size={20} />
             </span>
-          </button>
+          </Link>
         ))}
       </div>
     </section>

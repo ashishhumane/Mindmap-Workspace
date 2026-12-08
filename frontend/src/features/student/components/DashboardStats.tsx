@@ -1,17 +1,19 @@
 import { BookOpen, Network, Bookmark } from "lucide-react";
-import { dashboardStats } from "../data/dashboardData";
+import type { Dashboard } from "../data/studentApi";
 
-const icons = {
-  book: BookOpen,
-  mindmap: Network,
-  bookmark: Bookmark,
-};
-
-export default function DashboardStats() {
+export default function DashboardStats({ dashboard }: { dashboard: Dashboard }) {
+  const dashboardStats = [
+    { title: "Chapters Available", value: dashboard.chapters_available, icon: BookOpen,
+      bg: "bg-blue-50", text: "text-blue-700" },
+    { title: "Mind Maps Available", value: dashboard.mind_maps_available, icon: Network,
+      bg: "bg-cyan-50", text: "text-cyan-700" },
+    { title: "Bookmarked Concepts", value: dashboard.bookmarked_concepts, icon: Bookmark,
+      bg: "bg-amber-50", text: "text-amber-700" },
+  ];
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {dashboardStats.map((stat) => {
-        const Icon = icons[stat.icon as keyof typeof icons];
+        const Icon = stat.icon;
 
         return (
           <div

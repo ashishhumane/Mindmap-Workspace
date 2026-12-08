@@ -173,6 +173,8 @@ def remove_bookmark(mindmap_id: int, node_id: str, student: Student, db: Databas
 class SearchResult(StudentDocumentOut):
     node_id: str | None = None
     node_title: str | None = None
+    has_mindmap: bool = False
+    is_pdf: bool = False
 
 
 @router.get("/search")
@@ -185,14 +187,23 @@ def search(
     documents = shared_documents.where(or_(
         Document.title.icontains(term, autoescape=True), Document.subject.icontains(term, autoescape=True),
     )).order_by(Document.id.desc()).limit(30)
-    results = [SearchResult.model_validate(document) for document in db.scalars(documents)]
+    results = [
+        SearchResult(
+            id=document.id, title=document.title, subject=document.subject,
+            class_level=document.class_level, is_pdf=document.mime_type == PDF_MIME,
+            has_mindmap=version is not None,
+        )
+        for document, version in db.execute(documents.add_columns(latest_version))
+    ]
     folded = term.casefold()
     for row in db.execute(map_cards.add_columns(Mindmap.tree_json).order_by(Mindmap.id.desc())).mappings():
         if len(results) >= 30:
             break
         for node in tree_nodes(MindmapNode.model_validate_json(row["tree_json"])):
             if folded in node.title.casefold() or folded in node.summary.casefold():
-                results.append(SearchResult.model_validate({**row, "node_id": node.id, "node_title": node.title}))
+                results.append(SearchResult.model_validate({
+                    **row, "node_id": node.id, "node_title": node.title, "has_mindmap": True,
+                }))
                 if len(results) == 30:
                     break
     return results

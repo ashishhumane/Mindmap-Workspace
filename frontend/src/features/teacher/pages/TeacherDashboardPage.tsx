@@ -1,3 +1,4 @@
+import SignOutButton from "../../authentication/components/SignOutButton";
 import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import type { Account } from "../../../services/api";
@@ -186,6 +187,7 @@ export default function TeacherDashboardPage() {
             Get started <ChevronRight size={16} />
           </Link>
         </div>
+        <div className="mt-4"><SignOutButton /></div>
       </aside>
 
       {/* Main area */}

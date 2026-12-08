@@ -12,7 +12,9 @@ import StudentLogin from "../features/authentication/pages/StudentLoginPage";
 import StudentRegister from "../features/authentication/pages/StudentRegisterPage";
 import TeacherLogin from "../features/authentication/pages/TeacherLoginPage";
 import TeacherRegister from "../features/authentication/pages/TeacherRegisterPage";
-import StudentDashboardPage from "../features/students/pages/StudentDashboardPage";
+import StudentLibraryPage from "../features/student/pages/StudentLibraryPage";
+import StudentMindmapPage from "../features/student/pages/StudentMindmapPage";
+import StudentDashboardPage from "../features/student/pages/StudentDashboardPage";
 import TeacherDashboardPage from "../features/teacher/pages/TeacherDashboardPage";
 
 
@@ -35,6 +37,11 @@ export default function AppRoutes() {
         <Route element={<PortalSession key="student" role="student" />}>
           <Route path="/student/dashboard" element={<StudentDashboardPage />} />
           <Route path="/student/profile" element={<ProfilePage />} />
+          <Route path="/student/materials" element={<StudentLibraryPage key="materials" view="materials" />} />
+          <Route path="/student/mind-maps" element={<StudentLibraryPage key="mindmaps" view="mindmaps" />} />
+          <Route path="/student/mind-maps/:documentId" element={<StudentMindmapPage />} />
+          <Route path="/student/bookmarks" element={<StudentLibraryPage key="bookmarks" view="bookmarks" />} />
+          <Route path="/student/search" element={<StudentLibraryPage key="search" view="search" />} />
         </Route>
         <Route element={<PortalSession key="teacher" role="teacher" />}>
           <Route path="/teacher/dashboard" element={<TeacherDashboardPage />} />

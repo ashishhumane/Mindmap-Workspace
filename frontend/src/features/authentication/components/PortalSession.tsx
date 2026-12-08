@@ -43,15 +43,5 @@ export default function PortalSession({ role }: { role: Role }) {
   if (account === null) return <Navigate to={`/${role}/login`} replace />;
   if (account.role !== role) return <Navigate to={`/${account.role}/dashboard`} replace />;
 
-  return (
-    <>
-      <Outlet context={{ account, setAccount }} />
-      <div className="fixed bottom-4 right-4 z-40 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-        {logoutError && <p role="alert" className="text-sm text-red-600">{logoutError}</p>}
-        <button type="button" disabled={signingOut} onClick={signOut} className="font-semibold text-blue-700">
-          {signingOut ? "Signing out…" : "Sign out"}
-        </button>
-      </div>
-    </>
-  );
+  return <Outlet context={{ account, setAccount, signOut, signingOut, logoutError }} />;
 }

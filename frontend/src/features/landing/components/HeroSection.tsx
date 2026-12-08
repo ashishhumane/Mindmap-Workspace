@@ -7,14 +7,14 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative isolate min-h-237.5 overflow-hidden bg-[#F8FAFF] px-5 pt-16 md:px-10 md:pt-20"
+      className="relative isolate min-h-237.5 overflow-hidden bg-[#F8FAFF] px-5 pt-8 md:px-10 md:pt-10"
     >
       {/* Soft background decoration */}
       <div className="pointer-events-none absolute -left-32 top-64 -z-10 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 top-72 -z-10 h-80 w-80 rounded-full bg-cyan-100/40 blur-3xl" />
 
       {/* Background illustration */}
-      <div className="pointer-events-none absolute inset-x-0 -bottom-7.5 z-0 mx-auto flex h-[55%] items-end justify-center md:-bottom-12.5 md:h-[68%]">
+      <div className="pointer-events-none absolute inset-x-0 -bottom-2 z-0 mx-auto flex h-[65%] items-end justify-center md:-bottom-6 md:h-[68%]">
         <img
           src="/images/mindcbse-hero.png"
           alt=""
@@ -44,7 +44,7 @@ export default function HeroSection() {
           <span className="text-blue-600">Visualize Better.</span>
         </h1>
 
-        <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg md:text-xl">
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg md:text-xl">
           Turn complex chapters into interactive AI-powered mind maps,
           understand concepts, and revise with confidence.
         </p>

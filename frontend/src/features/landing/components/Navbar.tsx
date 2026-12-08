@@ -4,14 +4,14 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   return (
-    <nav className="flex items-center justify-between px-8 py-5">
+    <nav className="flex items-center justify-between px-8 py-3">
       {/* Logo */}
       <Link to="/" className="text-2xl font-extrabold text-slate-900">
         Mind<span className="text-blue-600">CBSE</span>
       </Link>
 
       {/* Navigation Links */}
-      <div className="hidden items-center gap-8 md:flex">
+      {/* <div className="hidden items-center gap-8 md:flex">
         <Link to="/" className="text-slate-700 hover:text-blue-600">
           Home
         </Link>
@@ -27,7 +27,7 @@ export default function Navbar() {
         <a href="/#portals" className="text-slate-700 hover:text-blue-600">
           Portals
         </a>
-      </div>
+      </div> */}
 
       {/* Actions */}
       <div className="flex items-center gap-5">

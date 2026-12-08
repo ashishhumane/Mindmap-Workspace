@@ -52,3 +52,13 @@ class Mindmap(Base):
 
 
 Index("ix_mindmaps_lookup", Mindmap.document_id, Mindmap.audience, Mindmap.status, Mindmap.version.desc())
+
+
+class StudentBookmark(Base):
+    __tablename__ = "student_bookmarks"
+
+    student_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    mindmap_id: Mapped[int] = mapped_column(ForeignKey("mindmaps.id", ondelete="CASCADE"), primary_key=True)
+    node_id: Mapped[str] = mapped_column(Text, primary_key=True)
+    title: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[str] = mapped_column(Text, server_default=text("(datetime('now'))"))

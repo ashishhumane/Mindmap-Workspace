@@ -5,7 +5,8 @@ from secrets import token_hex
 from typing import Literal
 from zipfile import BadZipFile, ZipFile
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Response, UploadFile
+from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -14,13 +15,31 @@ from app.core.config import settings
 from app.db.database import get_db
 from app.dependencies.auth_dependencies import require_teacher
 from app.models.content import Document
-from app.repositories.documents import create_document
+from app.repositories.documents import create_document, set_shared
 from app.schemas.auth_schema import AuthenticatedUser
 from app.schemas.documents import DocumentCreate, DocumentFileInfo, DocumentOut
 
 
 router = APIRouter()
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+
+
+class DocumentSharing(BaseModel):
+    is_shared: bool
+
+
+@router.patch("/documents/{document_id}/sharing", status_code=204)
+def update_document_sharing(
+    document_id: int,
+    data: DocumentSharing,
+    teacher: AuthenticatedUser = Depends(require_teacher),
+    db: Session = Depends(get_db),
+) -> Response:
+    if not set_shared(db, document_id, teacher.id, data.is_shared):
+        raise HTTPException(status_code=404, detail="Document not found")
+    return Response(status_code=204)
+
+
 MIME_TYPES = {
     ".pdf": "application/pdf",
     ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
